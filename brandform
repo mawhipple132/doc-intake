@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brand Voice Intake Form for Beyond the Drill Dental Network">
+<title>Doctor Brand Intake — Beyond the Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #8EAF8D;
+  --green-dk: #6A8F69;
+  --green-lt: #EBF2EB;
+  --alabaster: #F5F2EE;
+  --white: #FFFFFF;
+  --slate: #3D4F5C;
+  --slate-mid: #6B7D8A;
+  --slate-lt: #E8EDF0;
+  --ink: #2C3A42;
+  --red: #C25450;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--alabaster);
+  color: var(--slate);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.header {
+  background: var(--slate);
+  padding: 48px 40px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.logo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.header p {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.practice-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 auto 24px;
+  max-width: 580px;
+}
+
+.practice-tag {
+  background: rgba(142, 175, 141, 0.15);
+  border: 1px solid rgba(142, 175, 141, 0.3);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+.form-body {
+  padding: 48px 40px;
+}
+
+.intro-box {
+  background: var(--green-lt);
+  border-left: 3px solid var(--green);
+  padding: 24px 28px;
+  margin-bottom: 40px;
+  border-radius: 4px;
+}
+
+.intro-box p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--slate);
+  margin-bottom: 12px;
+}
+
+.intro-box p:last-child {
+  margin-bottom: 0;
+}
+
+.intro-box strong {
+  color: var(--green-dk);
+  font-weight: 600;
+}
+
+.section-header {
+  margin: 48px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--green-lt);
+}
+
+.section-header:first-of-type {
+  margin-top: 0;
+}
+
+.section-number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green-dk);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--slate);
+  letter-spacing: -0.01em;
+}
+
+.form-group {
+  margin-bottom: 32px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.form-group label .required {
+  color: var(--red);
+  margin-left: 2px;
+}
+
+.helper-text {
+  font-size: 13px;
+  color: var(--slate-mid);
+  margin-bottom: 10px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  color: var(--slate);
+  background: var(--white);
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-lt);
+}
+
+.form-group input[type="text"].error,
+.form-group input[type="email"].error,
+.form-group textarea.error {
+  border-color: var(--red);
+}
+
+.form-group input[type="text"].error:focus,
+.form-group input[type="email"].error:focus,
+.form-group textarea.error:focus {
+  box-shadow: 0 0 0 3px rgba(194, 84, 80, 0.1);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group textarea.short {
+  min-height: 80px;
+}
+
+.error-message {
+  font-size: 13px;
+  color: var(--red);
+  margin-top: 6px;
+  display: none;
+}
+
+.form-group.has-error .error-message {
+  display: block;
+}
+
+.char-count {
+  font-size: 12px;
+  color: var(--slate-mid);
+  text-align: right;
+  margin-top: 4px;
+}
+
+.submit-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--slate-lt);
+  text-align: center;
+}
+
+.submit-btn {
+  background: var(--green);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 2px 8px rgba(142, 175, 141, 0.3);
+}
+
+.submit-btn:hover {
+  background: var(--green-dk);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  background: var(--slate-mid);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.thank-you {
+  display: none;
+  text-align: center;
+  padding: 80px 40px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.thank-you.show {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.thank-you-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  background: var(--green-lt);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: var(--green);
+}
+
+.thank-you h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 12px;
+}
+
+.thank-you p {
+  font-size: 16px;
+  color: var(--slate-mid);
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.footer {
+  background: var(--slate-lt);
+  padding: 24px 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--slate-mid);
+}
+
+.footer p {
+  margin-bottom: 8px;
+}
+
+.footer p:last-child {
+  margin-bottom: 0;
+}
+
+.footer strong {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+  }
+  
+  .container {
+    border-radius: 0;
+  }
+  
+  .header {
+    padding: 32px 24px 28px;
+  }
+  
+  .header h1 {
+    font-size: 24px;
+  }
+  
+  .practice-tags {
+    gap: 6px;
+  }
+  
+  .practice-tag {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+  
+  .form-body {
+    padding: 32px 24px;
+  }
+  
+  .section-header {
+    margin: 36px 0 20px;
+  }
+  
+  .submit-section {
+    margin-top: 36px;
+  }
+  
+  .submit-btn {
+    width: 100%;
+  }
+  
+  .thank-you {
+    padding: 60px 24px;
+  }
+  
+  .footer {
+    padding: 20px 24px;
+  }
+}
+
+/* Auto-save indicator */
+.save-indicator {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--slate);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.save-indicator.show {
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">Beyond the Drill</div>
+    <h1>Brand Voice Intake</h1>
+    <div class="practice-tags">
+      <span class="practice-tag">Galesburg Family Dental</span>
+      <span class="practice-tag">AAA Court Family Dental</span>
+      <span class="practice-tag">Geneseo Family Dental</span>
+      <span class="practice-tag">Solis Dental Group</span>
+    </div>
+    <p>I'm collecting insights from the best sources — you! You know your patients and offices better than anyone. I'm simply the guide who takes your expertise and puts it on display. This means more patients, better-informed patients, more willing-to-pay patients, and overall growth for your practice.</p>
+  </div>
+
+  <div class="form-body">
+    <div class="intro-box">
+      <p><strong>Time to complete:</strong> 7–8 minutes</p>
+      <p><strong>What we're building:</strong> Your answers will shape doctor bios, website copy, social media content, and the overall voice of your practice's digital presence.</p>
+      <p><strong>Your responses are auto-saved</strong> as you type — you won't lose your work if you need to step away.</p>
+    </div>
+
+    <form id="intakeForm" action="https://formspree.io/f/xnjgaqvp" method="POST">
+      <!-- Hidden subject field -->
+      <input type="hidden" name="_subject" value="New Brand Intake Submission — Beyond the Drill">
+      
+      <!-- Basic Info -->
+      <div class="form-group">
+        <label for="doctorName">Your Name <span class="required">*</span></label>
+        <input type="text" id="doctorName" name="doctorName" required placeholder="Dr. First Last">
+        <div class="error-message">Please enter your name</div>
+      </div>
+
+      <div class="form-group">
+        <label for="practiceName">Practice(s) You Work At <span class="required">*</span></label>
+        <div class="helper-text">If you work at multiple locations, list them all (e.g., "Galesburg Family Dental, AAA Court Family Dental")</div>
+        <input type="text" id="practiceName" name="practiceName" required placeholder="Practice name(s)">
+        <div class="error-message">Please enter at least one practice name</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your.email@example.com">
+      </div>
+
+      <!-- Section 1: What Patients Experience -->
+      <div class="section-header">
+        <div class="section-number">Section 1</div>
+        <div class="section-title">What Patients Experience</div>
+      </div>
+
+      <div class="form-group">
+        <label for="q1">What do patients say most often after a first visit — especially nervous ones? <span class="required">*</span></label>
+        <div class="helper-text">Actual patient language is gold. This becomes hero copy, testimonial framing, and the tone of everything we write.</div>
+        <textarea id="q1" name="q1" required placeholder="Example: 'I can't believe I waited this long to come in. Everyone made me feel so comfortable...'"></textarea>
+        <div class="error-message">This question is required</div>
+      </div>
+
+      <div class="form-group">
+        <label for="q2">What do patients say surprised them about coming here?</label>
+        <div class="helper-text">The gap between expectation and reality is your differentiator. "I expected to be rushed. I wasn't" is a headline.</div>
+        <textarea id="q2" name="q2" placeholder="What did they expect vs. what they actually experienced?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q3">How would your longest-term patients describe this practice in three words?</label>
+        <div class="helper-text">These words define the emotional vocabulary of your brand voice.</div>
+        <input type="text" id="q3" name="q3" class="short" placeholder="Example: Friendly, thorough, trustworthy">
+      </div>
+
+      <!-- Section 2: What Makes This Practice Different -->
+      <div class="section-header">
+        <div class="section-number">Section 2</div>
+        <div class="section-title">What Makes This Practice Different</div>
+      </div>
+
+      <div class="form-group">
+        <label for="q4">What does this practice offer that a corporate dental chain never could?</label>
+        <div class="helper-text">This is the anti-chain positioning. Your version of this answer is unique — and completely usable.</div>
+        <textarea id="q4" name="q4" placeholder="What can only happen here because of who you are, how long you've been here, or how you operate?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q5">What kind of patient is this practice genuinely the best fit for?</label>
+        <div class="helper-text">Helps write the "right patient" signal into every page so the wrong patient self-selects out and the right one feels seen.</div>
+        <textarea id="q5" name="q5" placeholder="Anxious patients? Families? People who want a long-term relationship with their dentist?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q6">What do you want a brand new patient to know before they walk in the door?</label>
+        <div class="helper-text">This feeds the new patient page, pre-visit email, and the "trust before the first appointment" pillar.</div>
+        <textarea id="q6" name="q6" placeholder="What would reduce their anxiety or set the right expectation?"></textarea>
+      </div>
+
+      <!-- Section 3: Your Contribution -->
+      <div class="section-header">
+        <div class="section-number">Section 3</div>
+        <div class="section-title">Your Contribution</div>
+      </div>
+
+      <div class="form-group">
+        <label for="q7">What do YOU specifically bring to this practice — clinically, personally, or in how you treat people — that no one else does?</label>
+        <div class="helper-text">This isolates the unique angle per doctor without opening up a full life history.</div>
+        <textarea id="q7" name="q7" placeholder="Your training, your approach, your personality, your story — what's yours alone?"></textarea>
+      </div>
+
+      <!-- Section 4: The Story -->
+      <div class="section-header">
+        <div class="section-number">Section 4</div>
+        <div class="section-title">The Story</div>
+      </div>
+
+      <div class="form-group">
+        <label for="q8">Describe one moment — a patient interaction or situation — that captures what this practice is really about. <span class="required">*</span></label>
+        <div class="helper-text">Anonymized is fine. A single real story is worth ten bullet points. This becomes the anchor for the practice's "human moment" copy.</div>
+        <textarea id="q8" name="q8" required placeholder="Tell us about a moment you'll never forget at this practice..."></textarea>
+        <div class="error-message">This question is required</div>
+      </div>
+
+      <div class="form-group">
+        <label for="q9">Is there a belief about patient care you come back to constantly — something that guides how you run the practice?</label>
+        <div class="helper-text">This is the values layer. Feeds the brand pillars, the "about" page philosophy, and gives the voice guide a doctrine to anchor to.</div>
+        <textarea id="q9" name="q9" placeholder="A philosophy, a principle, or something you learned that stuck with you..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="q10">What's one thing you wish patients understood before choosing a dentist — any dentist?</label>
+        <div class="helper-text">This creates authority content and often reveals the practice's deepest conviction. Some of the best copy comes from here.</div>
+        <textarea id="q10" name="q10" placeholder="What do you wish more people knew?"></textarea>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-section">
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Your Responses</button>
+      </div>
+    </form>
+
+    <div class="thank-you" id="thankYou">
+      <div class="thank-you-icon">✓</div>
+      <h2>Thank You!</h2>
+      <p>Your responses have been received. We'll use these insights to build copy that sounds like you — and attracts the right patients.</p>
+      <p><strong>What's next:</strong> You'll see drafts of your doctor bio, homepage copy, and practice messaging within 7–10 days.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>Questions?</strong> Contact Matt at Beyond the Drill</p>
+    <p>Prepared by Beyond the Drill | March 2026 | Confidential</p>
+  </div>
+</div>
+
+<div class="save-indicator" id="saveIndicator">Draft saved</div>
+
+<script>
+// Auto-save to localStorage
+const form = document.getElementById('intakeForm');
+const saveIndicator = document.getElementById('saveIndicator');
+const formFields = form.querySelectorAll('input, textarea');
+
+// Load saved data on page load
+window.addEventListener('DOMContentLoaded', () => {
+  formFields.forEach(field => {
+    const savedValue = localStorage.getItem(field.id);
+    if (savedValue) {
+      field.value = savedValue;
+    }
+  });
+});
+
+// Save on input
+let saveTimeout;
+formFields.forEach(field => {
+  field.addEventListener('input', () => {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      localStorage.setItem(field.id, field.value);
+      showSaveIndicator();
+    }, 500);
+  });
+});
+
+function showSaveIndicator() {
+  saveIndicator.classList.add('show');
+  setTimeout(() => {
+    saveIndicator.classList.remove('show');
+  }, 2000);
+}
+
+// Auto-expand textareas
+const textareas = document.querySelectorAll('textarea');
+textareas.forEach(textarea => {
+  textarea.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = (this.scrollHeight) + 'px';
+  });
+});
+
+// Form submission
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  // Validate required fields
+  const requiredFields = form.querySelectorAll('[required]');
+  let isValid = true;
+  
+  requiredFields.forEach(field => {
+    const formGroup = field.closest('.form-group');
+    if (!field.value.trim()) {
+      formGroup.classList.add('has-error');
+      field.classList.add('error');
+      isValid = false;
+    } else {
+      formGroup.classList.remove('has-error');
+      field.classList.remove('error');
+    }
+  });
+  
+  if (!isValid) {
+    // Scroll to first error
+    const firstError = form.querySelector('.has-error');
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return;
+  }
+  
+  // Disable submit button
+  const submitBtn = document.getElementById('submitBtn');
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+  
+  try {
+    // Submit to Formspree
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (response.ok) {
+      // Clear localStorage
+      formFields.forEach(field => {
+        localStorage.removeItem(field.id);
+      });
+      
+      // Show thank you message
+      form.style.display = 'none';
+      document.getElementById('thankYou').classList.add('show');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      throw new Error('Form submission failed');
+    }
+  } catch (error) {
+    alert('There was a problem submitting your form. Please try again or contact us directly.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
+
+// Remove error state on input
+form.querySelectorAll('input, textarea').forEach(field => {
+  field.addEventListener('input', () => {
+    const formGroup = field.closest('.form-group');
+    formGroup.classList.remove('has-error');
+    field.classList.remove('error');
+  });
+});
+</script>
+
+</body>
+</html>
